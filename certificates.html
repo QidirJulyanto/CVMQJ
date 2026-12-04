@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sertifikat — Muhammad Qidir Julyanto</title>
+  <style>
+    :root {
+      --accent: #3b82f6;
+      --accent-dark: #1d4ed8;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --tag-bg: #1e3a5f;
+      --tag-text: #93c5fd;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      background: #1e293b;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .topbar a.back {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color .2s;
+    }
+    .topbar a.back:hover { color: var(--accent); }
+    .topbar .title {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 24px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: 50%;
+      transform: translateX(-50%);
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero h1 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; }
+    .hero p { color: var(--muted); font-size: 0.875rem; margin-top: 6px; }
+
+    /* ── CONTAINER ── */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 36px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ── CERT CARD ── */
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      transition: border-color .2s, transform .2s;
+    }
+    .cert-card:hover {
+      border-color: rgba(59,130,246,0.5);
+      transform: translateY(-2px);
+    }
+
+    .cert-icon {
+      width: 48px; height: 48px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .cert-body { flex: 1; }
+    .cert-name {
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+    .cert-issuer {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-top: 3px;
+    }
+    .cert-dates {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .cert-dates span { display: flex; align-items: center; gap: 4px; }
+
+    .cert-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background .2s, border-color .2s;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+    /* ── BADGE valid ── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(34,197,94,0.12);
+      color: #4ade80;
+      border: 1px solid rgba(34,197,94,0.25);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-top: 8px;
+    }
+    .badge::before { content: '●'; font-size: 0.55rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 540px) {
+      .cert-card { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="back">← Kembali ke CV</a>
+  <span class="title">Sertifikat &amp; Lisensi</span>
+</div>
+
+<div class="hero">
+  <h1>Sertifikat &amp; Lisensi</h1>
+  <p>Muhammad Qidir Julyanto</p>
+</div>
+
+<div class="container">
+
+  <!-- CERT 1 -->
+  <div class="cert-card">
+    <div class="cert-icon">🎓</div>
+    <div class="cert-body">
+      <div class="cert-name">Spec-Driven Development dengan Kiro</div>
+      <div class="cert-issuer">Dicoding Indonesia</div>
+      <div class="badge">Aktif</div>
+      <div class="cert-dates">
+        <span>📅 Diterbitkan: Desember 2026</span>
+        <span>⏳ Berlaku hingga: Desember 2029</span>
+      </div>
+      <div class="cert-actions">
+        <a href="cert-kiro-dicoding.pdf" target="_blank" class="btn primary">📄 Lihat Sertifikat</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERT 2 -->
+  <div class="cert-card">
+    <div class="cert-icon">🌐</div>
+    <div class="cert-body">
+      <div class="cert-name">IT BOX Computer Network Course Level Intermediate</div>
+      <div class="cert-issuer">ITBOX</div>
+      <div class="cert-dates">
+        <span>📅 Diterbitkan: November 2025</span>
+      </div>
+      <div class="cert-actions">
+        <a href="cert-itbox-network.pdf" target="_blank" class="btn primary">📄 Lihat Sertifikat</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERT 3 -->
+  <div class="cert-card">
+    <div class="cert-icon">🌐</div>
+    <div class="cert-body">
+      <div class="cert-name">IT BOX Computer Network Course Level Basic</div>
+      <div class="cert-issuer">ITBOX</div>
+      <div class="cert-dates">
+        <span>📅 Diterbitkan: Mei 2025</span>
+      </div>
+      <div class="cert-actions">
+        <a href="cert-itbox-network-basic.pdf" target="_blank" class="btn primary">📄 Lihat Sertifikat</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERT 4 -->
+  <div class="cert-card">
+    <div class="cert-icon">🖥️</div>
+    <div class="cert-body">
+      <div class="cert-name">Computer Hardware Basics</div>
+      <div class="cert-issuer">Cisco</div>
+      <div class="cert-dates">
+        <span>📅 Diterbitkan: Mei 2024</span>
+      </div>
+      <div class="cert-actions">
+        <a href="cert-cisco-hardware.pdf" target="_blank" class="btn primary">📄 Lihat Sertifikat</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERT 5 -->
+  <div class="cert-card">
+    <div class="cert-icon">🌐</div>
+    <div class="cert-body">
+      <div class="cert-name">Networking Basics</div>
+      <div class="cert-issuer">Cisco</div>
+      <div class="cert-dates">
+        <span>📅 Diterbitkan: Agustus 2024</span>
+      </div>
+      <div class="cert-actions">
+        <a href="cert-cisco-networking.pdf" target="_blank" class="btn primary">📄 Lihat Sertifikat</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Muhammad Qidir Julyanto &nbsp;·&nbsp; qidirjulyanto@gmail.com
+</footer>
+
+</body>
+</html>

@@ -45,14 +45,12 @@
       pointer-events: none;
     }
     .avatar {
-      width: 100px; height: 100px;
+      width: 110px; height: 110px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 2.5rem; font-weight: 700;
-      color: #fff;
-      margin-bottom: 20px;
-      box-shadow: 0 0 0 4px rgba(59,130,246,0.3);
+      object-fit: cover;
+      margin: 0 auto 20px;
+      box-shadow: 0 0 0 4px rgba(59,130,246,0.4), 0 8px 24px rgba(0,0,0,0.5);
+      display: block;
     }
     .hero h1 {
       font-size: clamp(1.6rem, 4vw, 2.4rem);
@@ -211,7 +209,7 @@
 
 <!-- HERO -->
 <div class="hero">
-  <div class="avatar">MQ</div>
+  <img src="photo.png" alt="Muhammad Qidir Julyanto" class="avatar" />
   <h1>Muhammad Qidir Julyanto</h1>
   <div class="role">IT Support &amp; Infrastructure Engineer</div>
   <div class="loc">📍 Kabupaten Bekasi, Jawa Barat</div>
@@ -219,6 +217,7 @@
     <a href="https://wa.me/6283874530854" target="_blank">📞 (+62) 838-7453-0854</a>
     <a href="mailto:qidirjulyanto@gmail.com">✉️ qidirjulyanto@gmail.com</a>
     <a href="https://linkedin.com/in/qidirjulyanto" target="_blank">🔗 LinkedIn</a>
+    <a href="certificates.html">🎓 Sertifikat</a>
   </div>
 </div>
 
