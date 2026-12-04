@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Qidir Julyanto — CV</title>
+  <style>
+    :root {
+      --accent: #3b82f6;
+      --accent-dark: #1d4ed8;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --tag-bg: #1e3a5f;
+      --tag-text: #93c5fd;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 60px 24px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: 50%;
+      transform: translateX(-50%);
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .avatar {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; font-weight: 700;
+      color: #fff;
+      margin-bottom: 20px;
+      box-shadow: 0 0 0 4px rgba(59,130,246,0.3);
+    }
+    .hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .hero .role {
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 500;
+      margin-top: 6px;
+    }
+    .hero .loc {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-top: 4px;
+    }
+    .contacts {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .contacts a {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      transition: border-color .2s, color .2s;
+    }
+    .contacts a:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    /* ── SECTION ── */
+    section { display: flex; flex-direction: column; gap: 16px; }
+    .section-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      transition: border-color .2s;
+    }
+    .card:hover { border-color: rgba(59,130,246,0.4); }
+
+    /* ── EXPERIENCE ── */
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .job-title { font-weight: 600; font-size: 1rem; }
+    .job-company { color: var(--accent); font-size: 0.875rem; font-weight: 500; }
+    .job-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .job-desc {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .job-desc li {
+      list-style: none;
+      padding-left: 16px;
+      position: relative;
+      font-size: 0.875rem;
+      color: #cbd5e1;
+    }
+    .job-desc li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.7rem;
+      top: 3px;
+    }
+
+    /* ── SKILLS ── */
+    .skill-group { display: flex; flex-direction: column; gap: 8px; }
+    .skill-label { font-size: 0.8rem; color: var(--muted); font-weight: 500; min-width: 110px; }
+    .skill-row { display: flex; align-items: flex-start; gap: 10px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(59,130,246,0.2);
+    }
+
+    /* ── EDUCATION ── */
+    .edu-row {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; flex-wrap: wrap; gap: 4px;
+    }
+    .edu-name { font-weight: 600; }
+    .edu-major { color: var(--muted); font-size: 0.875rem; margin-top: 2px; }
+    .edu-year { font-size: 0.78rem; color: var(--muted); text-align: right; }
+
+    /* ── SUMMARY ── */
+    .summary-text {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.75;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 540px) {
+      .job-meta { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="avatar">MQ</div>
+  <h1>Muhammad Qidir Julyanto</h1>
+  <div class="role">IT Support &amp; Infrastructure Engineer</div>
+  <div class="loc">📍 Kabupaten Bekasi, Jawa Barat</div>
+  <div class="contacts">
+    <a href="https://wa.me/6283874530854" target="_blank">📞 (+62) 838-7453-0854</a>
+    <a href="mailto:qidirjulyanto@gmail.com">✉️ qidirjulyanto@gmail.com</a>
+    <a href="https://linkedin.com/in/qidirjulyanto" target="_blank">🔗 LinkedIn</a>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- RINGKASAN -->
+  <section>
+    <div class="section-title">Ringkasan Profesional</div>
+    <div class="card">
+      <p class="summary-text">
+        Berpengalaman di bidang IT Asset Support dengan keahlian migrasi email webmail ke Office 365,
+        pengelolaan lisensi aplikasi, dan pengamanan device kantor menggunakan Ivanti.
+        Terbiasa mengelola tablet kerja perusahaan via Samsung Knox, memberikan dukungan teknis cabang
+        secara remote melalui AnyDesk/TightVNC dan monitoring Zabbix, serta menjaga kinerja Windows Server
+        agar operasional perusahaan berjalan lancar.
+      </p>
+    </div>
+  </section>
+
+  <!-- PENGALAMAN KERJA -->
+  <section>
+    <div class="section-title">Pengalaman Kerja</div>
+
+    <div class="card">
+      <div class="job-header">
+        <div>
+          <div class="job-title">IT Asset Support</div>
+          <div class="job-company">PT Adira Dinamika Multi Finance Tbk (Adira Finance)</div>
+        </div>
+        <div class="job-meta">Jakarta Pusat<br>Mar 2026 – Sep 2026</div>
+      </div>
+      <ul class="job-desc">
+        <li>Migrasi email webmail ke Office 365 dan pengelolaan lisensi aplikasi karyawan via tiket.</li>
+        <li>Mengelola &amp; mengamankan ±15.000 komputer/laptop kantor secara terpusat menggunakan Ivanti; kolaborasi dengan tim SOC.</li>
+        <li>Pengelolaan tablet kantor via Samsung Knox MDM: pendaftaran massal, keamanan, distribusi aplikasi OTA.</li>
+        <li>Dukungan teknis harian ke seluruh cabang secara remote (AnyDesk/TightVNC); monitoring jaringan real-time via Zabbix.</li>
+        <li>Pemantauan Windows Server penunjang Ivanti: kapasitas storage dan status service.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="job-header">
+        <div>
+          <div class="job-title">Data Center Operation Engineer</div>
+          <div class="job-company">PT Mandala Multifinance Tbk</div>
+        </div>
+        <div class="job-meta">Jakarta Raya<br>Sep 2023 – Mar 2026</div>
+      </div>
+      <ul class="job-desc">
+        <li>Troubleshooting hardware (PC, printer, LAN) dan software on-site maupun remote untuk HO dan cabang.</li>
+        <li>Monitoring ketersediaan jaringan, konektivitas server, dan stabilitas link cabang real-time via Zabbix.</li>
+        <li>Manajemen identitas: akun email korporasi, konfigurasi VPN, dan sistem internal perusahaan.</li>
+        <li>Migrasi antivirus berskala besar dari Kaspersky ke Sophos; konfigurasi pembaruan OS Windows secara teratur.</li>
+        <li>Pengawasan parameter Data Center: temperatur, kelembapan, UPS, CCTV.</li>
+        <li>Monitoring performa Virtual Machine (VM) menggunakan Grafana dan Elastic Stack.</li>
+        <li>Stock opname aset IT regional; pemulihan sistem via re-image/restore.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="job-header">
+        <div>
+          <div class="job-title">IT Help Desk Support</div>
+          <div class="job-company">PT Mandala Multifinance Tbk</div>
+        </div>
+        <div class="job-meta">Jakarta Raya<br>Okt 2022 – Mei 2023</div>
+      </div>
+      <ul class="job-desc">
+        <li>Instalasi Kaspersky Antivirus dan Zabbix Agent pada perangkat pimpinan cabang.</li>
+        <li>Standarisasi Hostname dan pembaruan web browser di seluruh endpoint cabang.</li>
+        <li>Konfigurasi printer Fuji Xerox M375z: driver, Save Toner, Scan to Network.</li>
+        <li>Remote troubleshooting dan re-image sistem operasi yang terdampak malware.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="job-header">
+        <div>
+          <div class="job-title">Project-Based Intern: IT Infrastructure</div>
+          <div class="job-company">PT AEON Credit Service Indonesia</div>
+        </div>
+        <div class="job-meta">Jakarta Raya<br>Okt 2022</div>
+      </div>
+      <ul class="job-desc">
+        <li>Mempelajari tata kelola infrastruktur IT korporasi AEON Credit Service.</li>
+        <li>Kompetensi dasar: pemeliharaan OS, maintenance server, manajemen database SQL, konfigurasi jaringan.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="job-header">
+        <div>
+          <div class="job-title">Teknisi Komputer dan Jaringan</div>
+          <div class="job-company">SMK Yadika 9 &amp; SMK Tunas Jakasampurna</div>
+        </div>
+        <div class="job-meta">Bekasi Barat<br>Okt 2018 – Mei 2020</div>
+      </div>
+      <ul class="job-desc">
+        <li>Perawatan preventif PC laboratorium dan administrasi sekolah.</li>
+        <li>Perakitan PC baru, instalasi OS Windows dan aplikasi pendukung.</li>
+        <li>Instalasi dan perbaikan jaringan LAN; konfigurasi Mikrotik Routerboard dan Access Point.</li>
+        <li>Inventarisasi aset IT dan setup arsitektur server-client untuk ANBK.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section>
+    <div class="section-title">Keahlian Teknis</div>
+    <div class="card">
+      <div class="skill-group" style="gap:14px">
+
+        <div class="skill-row">
+          <span class="skill-label">Endpoint Mgmt</span>
+          <div class="tags">
+            <span class="tag">Ivanti</span>
+            <span class="tag">Samsung Knox MDM</span>
+            <span class="tag">Kaspersky</span>
+            <span class="tag">Sophos</span>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <span class="skill-label">Microsoft 365</span>
+          <div class="tags">
+            <span class="tag">Office 365</span>
+            <span class="tag">Email Migration</span>
+            <span class="tag">License Management</span>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <span class="skill-label">Monitoring</span>
+          <div class="tags">
+            <span class="tag">Zabbix</span>
+            <span class="tag">Grafana</span>
+            <span class="tag">Elastic Stack</span>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <span class="skill-label">Remote Support</span>
+          <div class="tags">
+            <span class="tag">AnyDesk</span>
+            <span class="tag">TightVNC</span>
+            <span class="tag">VPN</span>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <span class="skill-label">Server / VM</span>
+          <div class="tags">
+            <span class="tag">Windows Server</span>
+            <span class="tag">Virtual Machine</span>
+            <span class="tag">Data Center Ops</span>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <span class="skill-label">Jaringan</span>
+          <div class="tags">
+            <span class="tag">LAN</span>
+            <span class="tag">Mikrotik</span>
+            <span class="tag">Access Point</span>
+            <span class="tag">Troubleshooting</span>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <span class="skill-label">Database</span>
+          <div class="tags">
+            <span class="tag">SQL (Basic)</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PENDIDIKAN -->
+  <section>
+    <div class="section-title">Pendidikan</div>
+
+    <div class="card">
+      <div class="edu-row">
+        <div>
+          <div class="edu-name">Universitas Bina Insani</div>
+          <div class="edu-major">S1 Teknik Informatika — IPK 3.14</div>
+        </div>
+        <div class="edu-year">2019 – 2025</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="edu-row">
+        <div>
+          <div class="edu-name">SMK Yadika 13 Tambun</div>
+          <div class="edu-major">Teknik Komputer dan Jaringan</div>
+        </div>
+        <div class="edu-year">2015 – 2018</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Muhammad Qidir Julyanto &nbsp;·&nbsp; qidirjulyanto@gmail.com &nbsp;·&nbsp; Diperbarui 2026
+</footer>
+
+</body>
+</html>
