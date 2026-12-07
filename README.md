@@ -2,7 +2,7 @@
 
 Website CV online dibangun dengan HTML/CSS murni.
 
-**Live:** https://qidirjulyanto.github.io/cv/
+**Live:** (https://qidirjulyanto.github.io/CVMQJ/index.html)
 
 ## Cara deploy ke GitHub Pages
 
